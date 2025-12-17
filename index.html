@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Health Care</title>
+</head>
+<body>
+  
+    <!-----LOGIN PAGE----->
+    <fieldset class="login" id="loginPage">
+        <legend>
+           <h1> <i> Care - Plus Login </i> </h1> 
+        </legend>
+        Email
+        <br>
+            <input type="email" id="email" autofocus="">
+            <br>
+            <br>
+            Password
+            <br>
+            <input type="password" id="password" autofocus="">
+            <br>
+            <br>
+            <button class="in" onclick="logInUser()">Login</button>
+            <br>
+            <br>
+            <button onclick="goToSignup()">Create Account</button>
+            <button onclick="goToForgot()">Forgot Password ?</button>
+    </fieldset>
+
+    <!-----Create Account---->
+
+   <fieldset class="acc" id="signupPage">
+        <legend>
+             <h2> <i> Create Account </i> </h2> 
+            </legend>
+            Name
+            <br>
+            <input type="text" id="name" required="" autocorrect="">
+            <br>
+            <br>
+             Email
+            <br>
+            <input type="email" id="signupEmail" autofocus="">
+            <br>
+            <br>
+            Password
+            <br>
+            <input type="password" id="signupPass" autofocus="">
+            <br>
+            <br>
+            <button class="sign" onclick="signupUser()">Sign up</button>
+            <br>
+            <br>
+            <button class="to" onclick="goToLogin()">Back to Login</button>
+         </fieldset>
+
+         <!--------forgot password------->
+
+         <fieldset class="pass" id="forgotPage">
+            <legend> 
+                <h2> <i> Reset Password </i></h2>
+            </legend>
+             Email
+            <br>
+            <input type="email" id="resetEmail" required="" autofocus="">
+            <br>
+            <br>
+            <button class="set" onclick="sendresetlink()">Send Reset Link</button>
+            <br>
+            <br>
+            <button class="to" onclick="backToLogin()">Back to Login</button>
+         </fieldset>
+
+         <!----Dashboard Page---->
+
+     <div  id="dashboardPage"  style="display: none;">
+        <div class="header" id="header">Care-Plus Hub Dashboard</div>
+        <div class="container" id="container">
+            <div class="welcome" id="username">Welcome!</div>
+
+            <div class="card" onclick="showViewDoctorPage()">View doctor</div>
+            <div class="card" onclick="showbox()">Book Appointment</div>
+            <div class="card" onclick="showOrder()">Order Medicines</div>
+            <div class="card" onclick="gotoProfile()">My Profile</div>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+
+        </div>
+
+        <!-----View Doctors---->
+
+     <div id="viewdoctorPage" style="display: none;">
+
+        <div class="header">Available Doctors</div>
+
+    <button class="back-btn" onclick="goBack()">⬅ Back to Dashboard</button>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search doctor..." onkeyup="searchDoctor()">
+    </div>
+
+    <div class="doctor-container" id="doctorList">
+        <!-- Doctors will be loaded here by JS -->
+    </div>
+     </div>
+
+     <!-----Booking Appointment---->
+
+    <div class="container" id="box" style="display: none;">
+        <h1>Book Appointment</h1>
+        <button class="back-btn" onclick="goBack()">← Back</button>
+
+        <div class="box">
+            <h2 id="doctorName">Doctor Name</h2>
+            <p id="doctorSpecialist"></p>
+        </div>
+
+        <div class="form-box">
+            <label>Select Date:</label>
+            <input type="date" id="date">
+
+            <label>Select Time Slot:</label>
+            <select id="timeSlot">
+                <option value="">Choose Time</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>5:00 PM</option>
+            </select>
+
+            <label>Your Name:</label>
+            <input type="text" id="patientName" placeholder="Enter your name">
+
+            <label>Your Phone:</label>
+            <input type="number" id="phone" placeholder="Enter phone number">
+
+            <button class="book-btn" onclick="confirmBooking()">Confirm Appointment</button>
+        </div>
+    </div>
+
+    <!-----order medicines----->
+
+    <div class="container" id="order"  style="display: none;">
+
+         <div class="header">
+        <h1>Medicines Store</h1>
+    </div>
+
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+        <h2>Select a Pharmacy</h2>
+
+        <div class="pharmacy-list">
+            <div class="pharmacy">Apollo Pharmacy</div>
+            <div class="pharmacy">MedPlus</div>
+            <div class="pharmacy">1mg Store</div>
+            <div class="pharmacy">NetMeds</div>
+            <div class="pharmacy">Guardian Pharmacy</div>
+            <div class="pharmacy">Apollo Medicals</div>
+            <div class="pharmacy">Wellness Forever</div>
+            <div class="pharmacy">HealthMart</div>
+            <div class="pharmacy">QuickMeds</div>
+            <div class="pharmacy">CarePlus Pharmacy</div>
+        </div>
+
+        <h2>Available Medicines</h2>
+
+        <div class="medicine-grid">
+
+            <div class="med-box">
+                Paracetamol 650 mg
+                <button class="cart-btn" onclick="addToCart('Paracetamol 650 mg')">Add to Cart</button>
+                <button class="wish-btn" onclick="addToWish('Paracetamol 650 mg')">♡ Wishlist</button>
+            </div>
+
+            <div class="med-box">
+                Dolo 650
+                <button class="cart-btn" onclick="addToCart('Dolo 650')">Add to Cart</button>
+                <button class="wish-btn" onclick="addToWish('Dolo 650')">♡ Wishlist</button>
+            </div>
+
+            <div class="med-box">
+                Azithromycin 500
+                <button class="cart-btn" onclick="addToCart('Azithromycin 500')">Add to Cart</button>
+                <button class="wish-btn" onclick="addToWish('Azithromycin 500')">♡ Wishlist</button>
+            </div>
+
+            <div class="med-box">
+                Cetirizine
+                <button class="cart-btn" onclick="addToCart('Cetirizine')">Add to Cart</button>
+                <button class="wish-btn" onclick="addToWish('Cetirizine')">♡ Wishlist</button>
+            </div>
+
+            <div class="med-box">
+                ORS Powder
+                <button class="cart-btn" onclick="addToCart('ORS Powder')">Add to Cart</button>
+                <button class="wish-btn" onclick="addToWish('ORS Powder')">♡ Wishlist</button>
+            </div>
+
+            <div class="med-box">
+                Vitamin C Tablets
+                <button class="cart-btn" onclick="addToCart('Vitamin C Tablets')">Add to Cart</button>
+                <button class="wish-btn" onclick="addToWish('Vitamin C Tablets')">♡ Wishlist</button>
+            </div>
+
+        </div>
+
+        <h2>Delivery Address</h2>
+        <textarea id="address" placeholder="Enter your full delivery address"></textarea>
+
+        <button class="order-btn" onclick="placeOrder()">Order Now</button>
+
+    </div>
+
+    <!-----Profile Page----->
+
+  <header class="site-header">
+    <div class="left">
+      <button id="backToDashboard" class="small-btn">← Dashboard</button>
+    </div>
+    <h1>My Profile</h1>
+    <div class="right">
+      <button id="darkToggle" class="small-btn">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="grid">
+      <!-- LEFT: Profile Card -->
+      <aside>
+        <div class="profile-card">
+          <div class="avatar-wrap">
+            <img id="avatarImg" class="avatar" alt="Profile photo" src="/sandbox/mnt/data/17639690948008517828641536848007.jpg">
+            <input id="avatarInput" type="file" accept="image/*" style="display:none">
+            <button id="changePhoto" class="btn secondary">Change Photo</button>
+          </div>
+
+          <h2 id="displayName" class="title">Admin User</h2>
+          <p id="displayRole" class="muted">Administrator</p>
+
+          <div class="info">
+            <div class="row"><span class="label">Email</span><span id="displayEmail" class="val">admin@careplus.com</span></div>
+            <div class="row"><span class="label">Phone</span><span id="displayPhone" class="val">+91 98765 43210</span></div>
+            <div class="row"><span class="label">Location</span><span id="displayLocation" class="val">New Delhi, India</span></div>
+          </div>
+
+          <div class="card-actions">
+            <button id="editBtn" class="btn">Edit Profile</button>
+            <a href="change-password.html" class="btn ghost">Change Password</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: Edit Form -->
+      <article>
+        <div class="panel">
+          <h3>Profile Details</h3>
+
+          <form id="profileForm" class="profile-form" onsubmit="return false;">
+            <label>Full Name</label>
+            <input id="inputName" type="text" placeholder="Your full name">
+
+            <label>Role</label>
+            <select id="inputRole">
+              <option>Administrator</option>
+              <option>Reception</option>
+              <option>Pharmacist</option>
+              <option>Patient</option>
+            </select>
+
+            <label>Email</label>
+            <input id="inputEmail" type="email" placeholder="you@domain.com">
+
+            <label>Phone</label>
+            <input id="inputPhone" type="text" placeholder="+91 xxxxxxxxxx">
+
+            <label>Address / Bio</label>
+            <textarea id="inputAddress" placeholder="Short bio or address"></textarea>
+
+            <div class="form-actions">
+              <button id="saveBtn" class="btn primary">Save</button>
+              <button id="cancelBtn" class="btn ghost">Cancel</button>
+            </div>
+
+            <p class="hint">Profile saved to your browser (localStorage). Integrate backend later if needed.</p>
+          </form>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <main class="cp-page">
+    <h2>Change Password</h2>
+
+    <form id="pwForm" onsubmit="return false;">
+      <label>Current Password</label>
+      <input id="oldPw" type="password" placeholder="Enter current password">
+
+      <label>New Password</label>
+      <input id="newPw" type="password" placeholder="New password">
+
+      <label>Confirm New Password</label>
+      <input id="confirmPw" type="password" placeholder="Confirm new password">
+
+      <div class="actions">
+        <button id="pwSave" class="btn primary">Change Password</button>
+        <button id="pwBack" class="btn ghost">Back</button>
+      </div>
+    </form>
+  </main>
+
+<script src="script.js"></script>
+</body> 
+</html>
